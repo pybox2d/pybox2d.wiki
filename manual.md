@@ -249,25 +249,25 @@ docstrings (i.e., help(b2World.CreateDynamicBody) ) for further information.
 
 [[Bodies]]
 ```python
-world.CreateBody(*args, **kwargs)
-world.CreateDynamicBody(**kwargs)
-world.CreateKinematicBody(**kwargs)
-world.CreateStaticBody(**kwargs)
+world.CreateBody
+world.CreateDynamicBody
+world.CreateKinematicBody
+world.CreateStaticBody
 ```
 
 [[Joints]]
 ```python
-world.CreateJoint(*args, **kwargs)
-world.CreateDistanceJoint(**kwargs)
-world.CreateRopeJoint(**kwargs)
-world.CreateFrictionJoint(**kwargs)
-world.CreateGearJoint(**kwargs)
-world.CreateLineJoint(**kwargs)
-world.CreateMouseJoint(**kwargs)
-world.CreatePrismaticJoint(**kwargs)
-world.CreatePulleyJoint(**kwargs)
-world.CreateRevoluteJoint(**kwargs)
-world.CreateWeldJoint(**kwargs)
+world.CreateJoint
+world.CreateDistanceJoint
+world.CreateRopeJoint
+world.CreateFrictionJoint
+world.CreateGearJoint
+world.CreateLineJoint
+world.CreateMouseJoint
+world.CreatePrismaticJoint
+world.CreatePulleyJoint
+world.CreateRevoluteJoint
+world.CreateWeldJoint
 ```
 
 Bodies have similar methods for fixture creation, described in later sections.
@@ -357,8 +357,8 @@ create a pybox2d world. A quick check with help(b2World) shows:
 |
 |      Examples:
 |       b2World()
-|       b2World( (0,-10), True)
-|       b2World( gravity=(0,-10), doSleep=True)
+|       b2World((0, -10), True)
+|       b2World(gravity=(0, -10), doSleep=True)
 |       b2World(contactListener=myListener)
 ```
 
@@ -2540,7 +2540,7 @@ is first done by the conversion in the FrameworkBase.ConvertScreenToWorld:
         Returns a b2Vec2 indicating the world coordinates of screen (x,y)
         """
         return b2Vec2((x + self.viewOffset.x) / self.viewZoom, 
-                           ((self.screenSize.y - y + self.viewOffset.y) / self.viewZoom))
+                      ((self.screenSize.y - y + self.viewOffset.y) / self.viewZoom))
 ```
 
 Note: The calling convention and naming is different (sorry).
@@ -2548,13 +2548,27 @@ Note: The calling convention and naming is different (sorry).
 ### Different Backends
 
 This debug drawing, unlike in the standard Box2D distribution, is provided by
-different backends. At least three are available at the time of writing. To use
-different backends, the libraries must first be installed. 
+different backends. These backends depend on other Python libraries.
 
-```python
-python test_Web.py --backend pygame  (default)
-python test_Web.py --backend pyglet
-python test_Web.py --backend pyqt4
+For the current master branch of pybox2d (as of yet unreleased), you can run
+the examples by using:
+```bash
+$ cd pybox2d
+$ python -m examples.web --backend=pygame
+$ python -m examples.web --backend=pyglet
+$ python -m examples.web --backend=pyqt4
+$ python -m examples.web --backend=opencv
+```
+The pygame backend is used by default if none is specified. To see other command-line
+based options, use `--help`.
+
+For older versions of pybox2d, you can run the examples by using:
+```bash
+$ cd pybox2d/examples
+$ python test_Web.py --backend=pygame
+$ python test_Web.py --backend=pyglet
+$ python test_Web.py --backend=pyqt4
+$ python test_Web.py --backend=opencv
 ```
 
 These backends have library-specific code in their respective x_framework.py.
