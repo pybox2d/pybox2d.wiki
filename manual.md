@@ -145,7 +145,7 @@ Dynamics module provides the simulation world, bodies, fixtures, and joints. As
 a pybox2d user, you do not need to worry about this for the most part, unless
 you are delving into the C++ source.
 
-![Modules](https://github.com/pybox2d/pybox2d/wiki/blob/images/image001.png)
+![Modules](images/image001.png)
 
 ## Units
 
@@ -625,7 +625,7 @@ The testbed has many examples of pybox2d usage in the test cases and the
 framework itself. I encourage you to explore and tinker with the testbed as you
 learn pybox2d.
 
-![The Testbed](https://github.com/pybox2d/pybox2d/wiki/blob/images/image002.png)
+![The Testbed](images/image002.png)
 
 # Collision Module
 
@@ -669,14 +669,14 @@ segments connecting two points in the interior do not cross any edge of the
 polygon. Polygons are solid and never hollow. However, you can create line
 segments using 2 point polygons.
 
-![Polygon Shapes]https://github.com/pybox2d/pybox2d/wiki/blob/images/image003.gif]
+![Polygon Shapes]images/image003.gif]
 
 You must create polygons with a counter clockwise winding (CCW). We must be
 careful because the notion of CCW is with respect to a right-handed coordinate
 system with the z-axis pointing out of the plane. This might turn out to be
 clockwise on your screen, depending on your coordinate system conventions.
 
-![CCW Vertex Winding](https://github.com/pybox2d/pybox2d/wiki/blob/images/image004.png)
+![CCW Vertex Winding](images/image004.png)
 
 You can create a polygon shape by passing in a vertex array. The maximal size of the array is controlled by b2_maxPolygonVertices which has a default value of 16. This is more than sufficient to describe most convex polygons.
 
@@ -773,7 +773,7 @@ normal. In the case of polygon-polygon we can get two points. These points
 share the same normal vector so Box2D groups them into a manifold structure.
 The contact solver takes advantage of this to improve stacking stability.
 
-![Contact Manifolds](https://github.com/pybox2d/pybox2d/wiki/blob/images/image005.png)
+![Contact Manifolds](images/image005.png)
 
 Normally you don't need to compute contact manifolds directly, however you will
 likely use the results produced in the simulation.
@@ -810,14 +810,14 @@ The distance function needs both shapes to be converted into a b2DistanceProxy.
 There is also some caching used to warm start the distance function for
 repeated calls. You can see the details in b2Distance.h.
 
-![Distance](https://github.com/pybox2d/pybox2d/wiki/blob/images/image006.png)
+![Distance](images/image006.png)
 
 ## Time of Impact
 
 If two shapes are moving fast, they may _tunnel_ through each other in a single
 time step.
 
-![Time of Impact: tunneling](https://github.com/pybox2d/pybox2d/wiki/blob/images/image007.png)
+![Time of Impact: tunneling](images/image007.png)
 
 The b2TimeOfImpact is used to determine the time when two moving shapes
 collide. This is called the *time of impact *(TOI). The main purpose of
@@ -834,9 +834,9 @@ the shapes do not cross on that axis. This will miss collisions that are clear
 at the final positions. While this approach may miss some collisions, it is
 very fast and adequate for tunnel prevention.
 
-![Time of Impact: captured collision](https://github.com/pybox2d/pybox2d/wiki/blob/images/image008.png)
+![Time of Impact: captured collision](images/image008.png)
 
-![Time of Impact: missed collision](https://github.com/pybox2d/pybox2d/wiki/blob/images/image009.png)
+![Time of Impact: missed collision](images/image009.png)
 
 It is difficult to put a restriction on the rotation magnitude. There may be
 cases where collisions are missed for small rotations. Normally, these missed
@@ -870,9 +870,9 @@ tree. This traverses the ray through the tree skipping large numbers of shapes.
 A region query uses the tree to find all leaf AABBs that overlap a query AABB.
 This is faster than a brute force approach because many shapes can be skipped.
 
-![Dynamic Tree: raycast](https://github.com/pybox2d/pybox2d/wiki/blob/images/image010.png)
+![Dynamic Tree: raycast](images/image010.png)
 
-![Dynamic Tree: region query](https://github.com/pybox2d/pybox2d/wiki/blob/images/image011.png)
+![Dynamic Tree: region query](images/image011.png)
 
 Normally you will not use the dynamic tree directly. Rather you will go through
 the b2World class for ray casts and region queries. If you do plan to create
@@ -1516,7 +1516,7 @@ anchor points in world coordinates. The first anchor point is connected to body
 1, and the second anchor point is connected to body 2. These points imply the
 length of the distance constraint.
 
-![Distance Joint](https://github.com/pybox2d/pybox2d/wiki/blob/images/image012.gif)
+![Distance Joint](images/image012.gif)
 
 Here is an example of a distance joint definition. In this case we decide to
 allow the bodies to collide.
@@ -1553,7 +1553,7 @@ A revolute joint forces two bodies to share a common anchor point, often called
 a hinge point. The revolute joint has a single degree of freedom: the relative
 rotation of the two bodies. This is called the joint angle.
 
-![Revolute Joint](https://github.com/pybox2d/pybox2d/wiki/blob/images/image013.gif)
+![Revolute Joint](images/image013.gif)
 
 To specify a revolute you need to provide two bodies and a single anchor point
 in world space. The initialization function assumes that the bodies are already
@@ -1656,7 +1656,7 @@ A prismatic joint allows for relative translation of two bodies along a
 specified axis. A prismatic joint prevents relative rotation. Therefore, a
 prismatic joint has a single degree of freedom.
 
-![Prismatic Joint](https://github.com/pybox2d/pybox2d/wiki/blob/images/image014.gif)
+![Prismatic Joint](images/image014.gif)
 
 The prismatic joint definition is similar to the revolute joint description;
 just substitute translation for angle and force for torque. Using this analogy
@@ -1718,7 +1718,7 @@ For example, if the ratio is 2, then length1 will vary at twice the rate of
 length2. Also the force in the rope attached to body1 will have half the
 constraint force as the rope attached to body2.
 
-![Pulley Joint](https://github.com/pybox2d/pybox2d/wiki/blob/images/image015.gif)
+![Pulley Joint](images/image015.gif)
 
 Pulleys can be troublesome when one side is fully extended. The rope on the
 other side will have zero length. At this point the constraint equations become
@@ -1755,7 +1755,7 @@ shapes to model gear teeth. This is not very efficient and might be tedious to
 author. You also have to be careful to line up the gears so the teeth mesh
 smoothly. pybox2d has a simpler method of creating gears: the gear joint.
 
-![Gear Joint](https://github.com/pybox2d/pybox2d/wiki/blob/images/image016.gif)
+![Gear Joint](images/image016.gif)
 
 The gear joint requires that you have two bodies connected to ground by a
 revolute or prismatic joint. You can use any combination of those joint types.
