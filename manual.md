@@ -2314,7 +2314,7 @@ results in a torque about the center of mass.
 
 ```python
 
-body.ApplyForce(force=(fx,fy), point=(px,py))
+body.ApplyForce(force=(fx,fy), point=(px,py), wake=True)
 body.ApplyTorque(0.0)
 body.ApplyLinearImpulse(impulse=(ix,iy), point=(px,py))
 body.ApplyAngularImpulse(impulse=0.0)
@@ -2327,7 +2327,7 @@ following code.
 
 ```python
 if body.awake:
-    body.ApplyForce(myForce, myPoint)
+    body.ApplyForce(myForce, myPoint, wake=True)
 ```
 
 ### Coordinate Transformations
