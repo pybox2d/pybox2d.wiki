@@ -262,11 +262,11 @@ world.CreateDistanceJoint
 world.CreateRopeJoint
 world.CreateFrictionJoint
 world.CreateGearJoint
-world.CreateLineJoint
 world.CreateMouseJoint
 world.CreatePrismaticJoint
 world.CreatePulleyJoint
 world.CreateRevoluteJoint
+world.CreateWheelJoint
 world.CreateWeldJoint
 ```
 
@@ -1811,11 +1811,11 @@ to achieve precise positioning and instantaneous response. The mouse joint
 doesn't work very well in that context. You may wish to consider using
 kinematic bodies instead.
 
-## Line Joint
+## Wheel Joint
 
-The line joint is like the prismatic joint with the rotation restriction
-removed. This was requested by a user to model a vehicle wheel with a
-suspension.
+The wheel joint (previously called a line joint) is like the prismatic
+joint with the rotation restriction removed. This was requested by a user 
+to model a vehicle wheel with a suspension.
 
 As such, the initialization is very similar to the prismatic joint. Use
 introspection to find out more about it.
