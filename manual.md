@@ -669,7 +669,7 @@ segments connecting two points in the interior do not cross any edge of the
 polygon. Polygons are solid and never hollow. However, you can create line
 segments using 2 point polygons.
 
-![Polygon Shapes]images/image003.gif]
+![Polygon Shapes](images/image003.gif)
 
 You must create polygons with a counter clockwise winding (CCW). We must be
 careful because the notion of CCW is with respect to a right-handed coordinate
